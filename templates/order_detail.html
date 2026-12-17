@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="card">
+        <h1>Order #{{ order.id }}</h1>
+        <p><strong>Customer:</strong> {{ order.user_name }}</p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+        <p><strong>Total:</strong> ₹{{ "%.2f"|format(order.total) }}</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.item_name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ "%.2f"|format(item.price) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a class="btn" href="{{ url_for('orders') }}">Back to Orders</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Your Cart</h1>
+    {% if cart %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart.values() %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>₹{{ "%.2f"|format(item.price) }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="card" style="margin-top: 1rem;">
+            <h3>Total: ₹{{ "%.2f"|format(total) }}</h3>
+            <form method="POST" action="{{ url_for('place_order') }}" style="display:inline;">
+                <button type="submit" class="btn">Place Order (Demo)</button>
+            </form>
+            <form method="POST" action="{{ url_for('clear_cart') }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Clear Cart</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="card">
+            <p>Your cart is empty.</p>
+            <a class="btn" href="{{ url_for('home') }}">Browse Restaurants</a>
+        </div>
+    {% endif %}
+{% endblock %}

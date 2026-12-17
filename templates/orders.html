@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Orders</h1>
+    {% if orders %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.user_name }}</td>
+                        <td>₹{{ "%.2f"|format(order.total) }}</td>
+                        <td>{{ order.status }}</td>
+                        <td><a class="btn" href="{{ url_for('order_detail', order_id=order.id) }}">Details</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="card"><p>No orders placed yet.</p></div>
+    {% endif %}
+{% endblock %}

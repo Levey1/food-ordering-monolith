@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Restaurants</h1>
+    <div class="grid">
+        {% for r in restaurants %}
+            <div class="card">
+                <h2>{{ r.name }}</h2>
+                <p>Location: {{ r.location }}</p>
+                <a class="btn" href="{{ url_for('menu', restaurant_id=r.id) }}">View Menu</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
